@@ -13,18 +13,18 @@ Fly Dashboard'da uygulamanın **Secrets** bölümüne en az `VY_ADMIN_USERNAME`,
 İlk kez volume oluşturma (yalnızca bir kez; volume depolaması ücretlidir):
 
 ```sh
-fly volumes create vycallcenter_data --region fra --size 1 --app vycallcenter-6w9sg
+fly volumes create vycallcenter_data --region fra --size 1 --app vycallcenter-6vw9sg
 ```
 
 Proje kök dizininden dağıtım ve kontrol:
 
 ```sh
-fly deploy --ha=false --app vycallcenter-6w9sg
-fly status --app vycallcenter-6w9sg
-fly logs --app vycallcenter-6w9sg
+fly deploy --ha=false --app vycallcenter-6vw9sg
+fly status --app vycallcenter-6vw9sg
+fly logs --app vycallcenter-6vw9sg
 ```
 
-Uygulama adresi `https://vycallcenter-6w9sg.fly.dev`; sağlık kontrolü `https://vycallcenter-6w9sg.fly.dev/api/health` olur. 24/7 çalışma Fly hesabının kaynak/billing durumuna bağlıdır; yapılandırma tek başına ücretsiz veya kesintisiz çalışma garantisi vermez. Kredi kartı ya da ödeme ayarı gerekiyorsa bunu bir ebeveyn/veli ile birlikte kontrol edin.
+Uygulama adresi `https://vycallcenter-6vw9sg.fly.dev`; sağlık kontrolü `https://vycallcenter-6vw9sg.fly.dev/api/health` olur. 24/7 çalışma Fly hesabının kaynak/billing durumuna bağlıdır; yapılandırma tek başına ücretsiz veya kesintisiz çalışma garantisi vermez. Kredi kartı ya da ödeme ayarı gerekiyorsa bunu bir ebeveyn/veli ile birlikte kontrol edin.
 
 ## Şu an çalışan modüller
 

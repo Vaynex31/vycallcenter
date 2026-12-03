@@ -1,2 +1,26 @@
-# Created by venv; see https://docs.python.org/3/library/venv.html
-*
+# Local credentials and secrets
+.env
+.env.*
+!.env.example
+
+# User data and backups
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.zip
+*.mp3
+*.wav
+*.m4a
+*.wma
+
+# Local Python environment and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.exe
+*.log
+server.pid
+.vscode/

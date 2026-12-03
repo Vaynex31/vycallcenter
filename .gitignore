@@ -1,2 +1,16 @@
-# Created by venv; see https://docs.python.org/3/library/venv.html
-*
+.env
+.env.*
+!.env.example
+data/
+*.sqlite
+*.sqlite3
+*.db
+*.db-*
+*.log
+*.zip
+__pycache__/
+.venv/
+*.py[cod]
+*.exe
+server.pid
+.vscode/

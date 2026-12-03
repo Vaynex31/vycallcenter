@@ -2,6 +2,30 @@
 
 Almanca çağrı kayıtları için AI destekli transkripsiyon, satış/QC değerlendirmesi, yönetim ve raporlama platformu.
 
+## Fly.io dağıtımı
+
+Bu depodaki `fly.toml` ve `Dockerfile`, Fly.io üzerinde çalışan tek bir FastAPI makinesi içindir. Uygulama `0.0.0.0:8080` adresinde dinler; Fly'ın health check'i `/api/health` yolunu denetler. `auto_stop_machines = "off"` ayarı makinenin boşta kalınca durmasını engeller.
+
+Veritabanı ve yüklenen sesler `/data` içinde tutulur. Fly makinesinin kök dosya sistemi kalıcı olmadığından ilk dağıtımdan önce `fly.toml` içindeki `vycallcenter_data` adlı volume'u `fra` bölgesinde oluşturun. Volume depolaması ücretlidir; Fly hesabındaki kullanım/fiyat bilgisini kontrol edin. SQLite bu volume ile tek makinede kullanılmalıdır; aynı SQLite dosyasını birden fazla makineye bağlamayın. Bu kurulum tek makine/tek volume olduğundan otomatik yedek veya yüksek erişilebilirlik sağlamaz; düzenli uygulama yedeği alın.
+
+Fly Dashboard'da uygulamanın **Secrets** bölümüne en az `VY_ADMIN_USERNAME`, `VY_ADMIN_PASSWORD` ve `VY_SESSION_SECRET` değerlerini ekleyin. `VY_SESSION_SECRET` için uzun ve rastgele bir değer, yönetici için güçlü ve benzersiz parola kullanın. AI sağlayıcı anahtarlarını da yalnızca Secrets bölümüne ekleyin; `.env`, SQLite dosyaları, sesler ve loglar GitHub'a yüklenmemelidir.
+
+İlk kez volume oluşturma (yalnızca bir kez; volume depolaması ücretlidir):
+
+```sh
+fly volumes create vycallcenter_data --region fra --size 1 --app vycallcenter-6w9sg
+```
+
+Proje kök dizininden dağıtım ve kontrol:
+
+```sh
+fly deploy --ha=false --app vycallcenter-6w9sg
+fly status --app vycallcenter-6w9sg
+fly logs --app vycallcenter-6w9sg
+```
+
+Uygulama adresi `https://vycallcenter-6w9sg.fly.dev`; sağlık kontrolü `https://vycallcenter-6w9sg.fly.dev/api/health` olur. 24/7 çalışma Fly hesabının kaynak/billing durumuna bağlıdır; yapılandırma tek başına ücretsiz veya kesintisiz çalışma garantisi vermez. Kredi kartı ya da ödeme ayarı gerekiyorsa bunu bir ebeveyn/veli ile birlikte kontrol edin.
+
 ## Şu an çalışan modüller
 
 - FastAPI API ve SQLite veritabanı (agentlar, görüşmeler, oturumlar, yasaklı ifade listesi, denetim kayıtları)

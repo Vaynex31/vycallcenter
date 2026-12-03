@@ -18,13 +18,13 @@ if errorlevel 1 goto failed
 
 echo.
 set "VOLUME_FOUND="
-for /f "delims=" %%V in ('flyctl volumes list --app vycallcenter-6w9sg 2^>nul ^| findstr /i "vycallcenter_data"') do set "VOLUME_FOUND=1"
+for /f "delims=" %%V in ('flyctl volumes list --app vycallcenter-6vw9sg 2^>nul ^| findstr /i "vycallcenter_data"') do set "VOLUME_FOUND=1"
 if not defined VOLUME_FOUND (
   echo Kalici ses/veritabani depolamasi icin 1 GB Fly volume gerekiyor.
   echo Fly volume kullanima gore ucretlidir; olusturmadan once Fly fiyatlarini kontrol edin.
   set /p CREATE_VOLUME=1 GB volume olusturulsun mu? (E/H): 
   if /i not "!CREATE_VOLUME!"=="E" exit /b 0
-  flyctl volumes create vycallcenter_data --region fra --size 1 --app vycallcenter-6w9sg --yes
+  flyctl volumes create vycallcenter_data --region fra --size 1 --app vycallcenter-6vw9sg --yes
   if errorlevel 1 goto failed
 )
 echo Kalici volume bulundu.
@@ -36,7 +36,7 @@ echo.
 set /p CONTINUE=Deploy baslatilsin mi? (E/H): 
 if /i not "%CONTINUE%"=="E" exit /b 0
 
-flyctl deploy --app vycallcenter-6w9sg --ha=false
+flyctl deploy --app vycallcenter-6vw9sg --ha=false
 if errorlevel 1 goto failed
 
 echo.

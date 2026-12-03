@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#dc5967" />
+    <link rel="icon" type="image/x-icon" href="/assets/favicon-silver.ico?v=silver-logo-20261123" />
+    <link rel="apple-touch-icon" href="/assets/favicon-silver.png?v=silver-logo-20261123" />
+    <title>VY SPEECH AI · Ses Analiz Platformu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="/assets/styles.css?v=upload-limit-20261203" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="login" class="login-overlay hidden">
+      <form id="loginForm" class="login-card">
+        <div class="login-logo-wrap"><img class="brand-logo-login" src="/assets/vy-callcenter-logo-white.png?v=silver-logo-20261123" alt="VY Call Center" /></div>
+        <div class="eyebrow">CALL INTELLIGENCE</div>
+        <h1>Hoş geldiniz</h1>
+        <p>Yönetim panelinize güvenli şekilde giriş yapın.</p>
+        <label
+          >Kullanıcı adı<input
+            name="username"
+            autocomplete="username"
+            required /></label
+        ><label
+          >Parola<div class="password-control"><input
+            id="loginPassword"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required /><button type="button" id="toggleLoginPassword" class="secondary password-toggle">Göster</button></div></label
+        ><button class="primary wide">Giriş yap <span>→</span></button>
+        <div id="loginError" class="error"></div>
+      </form>
+    </div>
+    <div class="layout">
+      <div id="globalAmbient" class="global-ambient" aria-hidden="true">
+        <div class="global-orbit global-orbit-one"></div><div class="global-orbit global-orbit-two"></div>
+        <svg class="global-headset global-headset-one" viewBox="0 0 120 120"><path d="M29 61v-8a31 31 0 0 1 62 0v8"/><rect x="22" y="55" width="17" height="31" rx="8.5"/><rect x="81" y="55" width="17" height="31" rx="8.5"/><path d="M91 84v5a10 10 0 0 1-10 10H69"/><rect x="60" y="94" width="13" height="7" rx="3.5"/></svg>
+        <svg class="global-headset global-headset-two" viewBox="0 0 120 120"><path d="M29 61v-8a31 31 0 0 1 62 0v8"/><rect x="22" y="55" width="17" height="31" rx="8.5"/><rect x="81" y="55" width="17" height="31" rx="8.5"/><path d="M91 84v5a10 10 0 0 1-10 10H69"/><rect x="60" y="94" width="13" height="7" rx="3.5"/></svg>
+        <svg class="global-headset global-headset-three" viewBox="0 0 120 120"><path d="M29 61v-8a31 31 0 0 1 62 0v8"/><rect x="22" y="55" width="17" height="31" rx="8.5"/><rect x="81" y="55" width="17" height="31" rx="8.5"/><path d="M91 84v5a10 10 0 0 1-10 10H69"/><rect x="60" y="94" width="13" height="7" rx="3.5"/></svg>
+        <img class="global-float-logo" src="/assets/vy-callcenter-logo-white.png?v=silver-logo-20261123" alt="" />
+      </div>
+      <aside class="sidebar">
+        <a class="brand" id="brandHome" href="#home" aria-label="VY ana sayfa"><img src="/assets/vy-callcenter-logo-white.png?v=silver-logo-20261123" alt="VY Call Center" /></a>
+        <div class="nav-caption">ÇALIŞMA ALANI</div>
+        <nav id="nav">
+          <a class="nav-item active" data-page="overview"
+            ><span class="ico" data-icon="overview"></span> Genel Bakış</a
+          >
+          <a class="nav-item" data-page="agents"
+            ><span class="ico" data-icon="agents"></span> Agent Yönetimi</a
+          >
+          <a class="nav-item" data-page="recordings"
+            ><span class="ico" data-icon="recordings"></span> Ses Kayıtları</a
+          >
+          <a class="nav-item" data-page="analyses"
+            ><span class="ico" data-icon="ai"></span> AI Analizleri
+          </a
+          >
+          <a class="nav-item" data-page="phrases"
+            ><span class="ico" data-icon="phrases"></span> Yasaklı İfadeler</a
+          >
+          <a class="nav-item" data-page="reports"
+            ><span class="ico" data-icon="reports"></span> Satış Raporları</a
+          >
+          <a class="nav-item" data-page="quality"
+            ><span class="ico" data-icon="quality"></span> QC Kararları</a
+          >
+        </nav>
+        <div class="nav-caption settings-cap" id="managementCaption">YÖNETİM</div>
+        <nav id="managementNav">
+          <a class="nav-item" data-page="integrations"
+            ><span class="ico" data-icon="integrations"></span> Entegrasyonlar</a
+          >
+          <a class="nav-item" data-page="users"
+            ><span class="ico" data-icon="users"></span> Kullanıcı ve Yetki</a
+          >
+          <a class="nav-item" data-page="settings"
+            ><span class="ico" data-icon="settings"></span> Sistem Ayarları</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="secure">
+            <span class="secure-icon">✓</span>
+            <div>
+              <b>Güvenli oturum</b><small>Verileriniz koruma altında</small>
+            </div>
+            <span class="online-dot"></span>
+          </div>
+          <button id="logout" class="user-card" title="Çıkış yap">
+            <span id="sidebarAvatar" class="avatar user-avatar" aria-label="Kullanıcı fotoğrafı"></span>
+            <span class="user-info"
+              ><b id="userName">Yönetici</b><small>Administrator</small></span
+            ><span class="more">···</span>
+          </button>
+        </div>
+      </aside>
+      <main class="main">
+        <header class="topbar">
+          <button class="mobile-menu" id="mobileMenu">☰</button>
+          <div class="breadcrumb">
+            VY SPEECH AI <span>/</span> <b id="pageTitle">Genel Bakış</b>
+          </div>
+          <div class="top-actions">
+            <div class="search">
+              <span>⌕</span
+              ><input
+                id="searchInput"
+                placeholder="Görüşme, agent ara..."
+              /><kbd>Ctrl K</kbd><div id="searchResults" class="search-results hidden"></div>
+            </div>
+            <div class="notification-wrap"><button class="icon-button" id="notificationsButton" title="Bildirimler" aria-label="Bildirimler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i id="notificationBadge" class="hidden"></i></button><div id="notificationPanel" class="notification-panel hidden"></div></div><span class="top-divider"></span>
+            <div class="avatar-picker"><button type="button" id="topAvatar" class="top-avatar user-avatar" title="Profil seçenekleri" aria-label="Profil seçenekleri"></button><div id="avatarMenu" class="avatar-menu hidden"><button type="button" id="avatarUploadAction">Fotoğraf yükle</button><button type="button" id="avatarRemoveAction" class="remove-avatar">Fotoğrafı kaldır</button></div><input id="avatarFileInput" type="file" accept="image/png,image/jpeg,image/webp" hidden /></div>
+          </div>
+        </header>
+        <section class="content" id="mainContent">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow" id="dateLabel">CALL CENTER INTELLIGENCE</div>
+              <h1 id="welcomeTitle">Günaydın 👋</h1>
+              <p id="pageSubtitle">
+                Çağrı merkezinizin bugünkü performansına genel bakış.
+              </p>
+            </div>
+            <div class="head-actions">
+              <button id="refresh" class="secondary">
+                ↻ <span>Yenile</span></button
+              ><button class="primary" id="uploadOpen">
+                ＋ <span>Kayıt yükle</span>
+              </button>
+            </div>
+          </div>
+          <div id="qcSummary" class="qc-summary" aria-label="AI QC sonuç özeti" hidden></div>
+          <div id="aiNotice" class="notice hidden">
+            <span class="notice-icon">✳</span>
+            <div>
+              <b>AI analiz işçisi henüz etkin değil</b
+              ><span
+                >Kayıtlar veritabanına alınır; transkripsiyon ve puanlama modülü
+                henüz bağlı değildir.</span
+              >
+            </div>
+            <button data-page="integrations" class="notice-link">
+              Entegrasyonları görüntüle →</button
+            ><button class="notice-close" id="noticeClose">×</button>
+          </div>
+          <div id="pageBody"></div>
+        </section>
+        <footer class="footer">
+          <span>© 2026 VY SPEECH AI</span
+          ><span
+            ><i class="online-dot"></i> Sistem aktif
+            <span class="footer-sep">·</span>v0.2.0</span
+          >
+        </footer>
+      </main>
+    </div>
+    <div id="floatingChatRoot" class="floating-chat-root hidden">
+      <button type="button" id="floatingChatLauncher" class="floating-chat-launcher"><span class="chat-launcher-dot"></span><span>Sohbet</span><i id="chatUnreadBadge" class="hidden"></i></button>
+      <section id="floatingChatPanel" class="floating-chat-panel hidden" aria-label="Kullanıcı sohbetleri">
+        <header class="floating-chat-head" id="chatWidgetClose" role="button" tabindex="0" aria-label="Sohbeti kapat" title="Sohbeti kapat"><b>Sohbet</b></header>
+        <div id="floatingChatBody" class="floating-chat-body"></div>
+      </section>
+    </div>
+    <div id="uploadModal" class="modal-overlay hidden">
+      <form id="uploadForm" class="modal">
+        <div class="modal-head">
+          <div>
+            <div class="eyebrow">KAYIT YÖNETİMİ</div>
+            <h2>Ses kaydı yükle</h2>
+          </div>
+          <button type="button" class="close-modal">×</button>
+        </div>
+        <p class="muted">
+          Kayıt güvenli depolamaya alınır ve analiz kuyruğuna eklenir.
+        </p>
+        <label class="drop-zone" id="dropZone"
+          ><input
+            type="file"
+            name="file"
+            accept=".mp3,.wav,.m4a,.wma,audio/*"
+            multiple
+            required /><span class="upload-icon">↑</span
+          ><b>Dosyayı buraya bırakın veya <em>göz atın</em></b
+          ><small id="uploadLimitHint"
+            >Bir seferde en fazla 3 ses kaydı · Dosya başına maks. 250
+            MB</small
+          ><span id="fileName" class="file-name"></span
+        ></label>
+        <div class="form-grid">
+          <label
+            >Agent<select name="agent_id" id="uploadAgent" required>
+              <option value="" disabled selected>Agent seçiniz</option>
+            </select></label
+          ><label
+            >Görüşme ID<input
+              name="call_id"
+              placeholder="Otomatik oluşturulur" /></label
+          ><label class="full"
+            >Görüşme tarihi<input name="occurred_at" type="datetime-local"
+          /></label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary close-modal">İptal</button
+          ><button class="primary">Kuyruğa ekle <span>→</span></button>
+        </div>
+        <div id="uploadError" class="error"></div>
+      </form>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="/assets/app.js?v=upload-limit-20261203"></script>
+  </body>
+</html>
+
+
